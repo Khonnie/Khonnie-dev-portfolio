@@ -31,7 +31,8 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%
 }
 
 body {
@@ -51,7 +52,8 @@ img {
 
 a {
     color: inherit;
-    text-underline-offset: .22em
+    text-underline-offset: .22em;
+    overflow-wrap: anywhere
 }
 
 button,
@@ -106,6 +108,14 @@ textarea {
     display: flex;
     align-items: center;
     gap: 2rem
+}
+
+main,
+section,
+.hero-copy,
+.project-body,
+.contact-grid>div {
+    min-width: 0
 }
 
 .brand {
@@ -229,7 +239,7 @@ p {
 }
 
 h1 {
-    font-size: clamp(3.4rem, 7.2vw, 7.1rem);
+    font-size: clamp(3.4rem, 7.2vw, 4rem);
     line-height: .92;
     letter-spacing: -.068em;
     margin: .7rem 0 1.8rem;
@@ -244,7 +254,7 @@ h2 em {
 }
 
 h2 {
-    font-size: clamp(2.6rem, 5vw, 5rem);
+    font-size: clamp(2.6rem, 5vw, 3rem);
     line-height: 1.02;
     letter-spacing: -.055em;
     margin: .6rem 0 1.5rem
@@ -690,6 +700,10 @@ summary:focus-visible {
 }
 
 @media(max-width:850px) {
+    .nav {
+        gap: 1rem
+    }
+
     .nav-toggle {
         display: grid;
         width: 42px;
@@ -716,7 +730,17 @@ summary:focus-visible {
         background: var(--paper);
         border-bottom: 1px solid var(--line);
         flex-direction: column;
-        align-items: flex-start
+        align-items: stretch;
+        max-height: calc(100dvh - 76px);
+        overflow-y: auto;
+        overscroll-behavior: contain
+    }
+
+    .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        width: 100%
     }
 
     .nav-links.open {
@@ -784,7 +808,13 @@ summary:focus-visible {
     }
 
     h1 {
-        font-size: clamp(3rem, 15vw, 4.6rem)
+        font-size: clamp(2.65rem, 13.5vw, 4rem);
+        line-height: .96;
+        letter-spacing: -.055em
+    }
+
+    h2 {
+        font-size: clamp(2.15rem, 11vw, 3rem)
     }
 
     .hero {
@@ -800,12 +830,22 @@ summary:focus-visible {
     }
 
     .quick-facts {
-        gap: 1rem;
-        justify-content: space-between
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .75rem
     }
 
     .quick-facts strong {
         font-size: 1.1rem
+    }
+
+    .quick-facts span {
+        line-height: 1.35;
+        overflow-wrap: normal
+    }
+
+    .portrait-wrap {
+        width: min(88%, 390px)
     }
 
     .portrait-note {
@@ -836,11 +876,116 @@ summary:focus-visible {
     }
 
     .footer-base {
-        align-items: center
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .75rem 1.5rem
     }
 
     .section {
         padding: 5rem 0
+    }
+
+    .email-link {
+        display: inline-block;
+        max-width: 100%
+    }
+
+    .contact-grid form {
+        padding: 1.25rem
+    }
+}
+
+@media(max-width:380px) {
+    .shell {
+        width: calc(100% - 24px)
+    }
+
+    .nav {
+        min-height: 68px;
+        gap: .6rem
+    }
+
+    .brand span {
+        width: 36px;
+        height: 36px
+    }
+
+    .nav-toggle {
+        width: 40px;
+        height: 40px
+    }
+
+    .theme-toggle {
+        width: 36px;
+        height: 36px
+    }
+
+    .nav-actions {
+        gap: .5rem
+    }
+
+    .nav-links {
+        top: 68px;
+        padding-inline: 12px;
+        max-height: calc(100dvh - 68px)
+    }
+
+    .hero {
+        padding-block: 3rem 4rem
+    }
+
+    h1 {
+        font-size: clamp(2.35rem, 13vw, 3rem)
+    }
+
+    .eyebrow {
+        align-items: flex-start;
+        line-height: 1.45
+    }
+
+    .eyebrow span {
+        flex: 0 0 auto;
+        margin-top: .25rem
+    }
+
+    .hero-actions {
+        margin-block: 1.8rem 2.5rem
+    }
+
+    .quick-facts {
+        grid-template-columns: 1fr;
+        gap: .9rem
+    }
+
+    .quick-facts li {
+        grid-template-columns: 3.5rem 1fr;
+        align-items: center
+    }
+
+    .project-placeholder {
+        padding: 1.25rem
+    }
+
+    .project-placeholder strong {
+        font-size: 1.75rem
+    }
+
+    .skill-groups article {
+        grid-template-columns: 2rem 1fr
+    }
+
+    .section {
+        padding-block: 4rem
+    }
+}
+
+@media(max-height:520px) and (orientation:landscape) {
+    .nav-links {
+        padding-block: .5rem
+    }
+
+    .nav-links a {
+        min-height: 38px
     }
 }
 

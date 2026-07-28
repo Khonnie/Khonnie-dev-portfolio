@@ -31,6 +31,23 @@ navLinks.addEventListener('click', event => {
   }
 });
 
+function closeMenu() {
+  navLinks.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.querySelector('.sr-only').textContent = 'Open menu';
+}
+
+addEventListener('resize', () => {
+  if (innerWidth > 850) closeMenu();
+});
+
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+
 addEventListener('scroll', () => {
   const available = document.documentElement.scrollHeight - innerHeight;
   root.style.setProperty('--scroll', `${available ? (scrollY / available) * 100 : 0}%`);
