@@ -4,8 +4,8 @@
     --paper: #f5f2ea;
     --surface: #fff;
     --line: #d8d9d3;
-    --teal: #087f75;
-    --teal-dark: #05645d;
+    --teal: #60a5fa;
+    --teal-dark: #2563eb;
     --accent: #d8ff5f;
     --shadow: 0 24px 70px rgba(11, 23, 42, .12);
     --sans: "Segoe UI", Arial, sans-serif;
@@ -19,8 +19,8 @@
     --paper: #07131f;
     --surface: #0d1d2d;
     --line: #2b3b49;
-    --teal: #5eead4;
-    --teal-dark: #8ef3e4;
+    --teal: #7dd3fc;
+    --teal-dark: #60a5fa;
     --accent: #d8ff5f;
     --shadow: 0 24px 70px rgba(0, 0, 0, .25)
 }
@@ -333,7 +333,7 @@ h2 {
 .portrait-frame {
     position: relative;
     overflow: hidden;
-    border-radius: 48% 48% 4px 4px;
+    border-radius: 28px;
     background: #cbd5d1
 }
 
@@ -570,7 +570,7 @@ h2 {
 }
 
 .experience-row h2 {
-    font-size: clamp(2rem, 4vw, 3.5rem)
+    font-size: clamp(1.55rem, 3vw, 2.4rem)
 }
 
 .experience-row>div>p:last-child,
@@ -1004,12 +1004,43 @@ summary:focus-visible {
 }
 
 .project-placeholder {
+    position: relative;
+    isolation: isolate;
     min-height: 280px;
     padding: 2rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    text-decoration: none
+    text-decoration: none;
+    color: #fff
+}
+
+.project-placeholder::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(4, 12, 19, .58) 0%, rgba(4, 12, 19, .52) 38%, rgba(4, 12, 19, .96) 100%)
+}
+
+.project-placeholder>img {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center
+}
+
+.project-placeholder strong {
+    margin-top: auto;
+    padding-top: 5rem;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, .45)
+}
+
+.project-placeholder small {
+    margin-top: 1rem
 }
 
 .featured .project-placeholder {
@@ -1041,7 +1072,25 @@ summary:focus-visible {
 
 .yomarket-visual {
     background: #f1c84a;
-    color: #162317
+    color: #fff
+}
+
+.zion-visual {
+    background: #123b70;
+    color: #fff
+}
+
+.zion-visual .project-mark {
+    color: #f6bd28
+}
+
+.delicious-visual {
+    background: #8f2d20;
+    color: #fff
+}
+
+.delicious-visual .project-mark {
+    color: #ffc857
 }
 
 .project-status {
